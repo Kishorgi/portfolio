@@ -1,0 +1,69 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ p.name }} | Cyber Security Portfolio</title>
+<meta name="description" content="{{ p.title }}">
+<link rel="stylesheet" href="{% static 'style.css' %}"></head><body>
+<nav><b>{{ p.name|upper }}</b><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>{% if user.is_superuser %}<a href="/dashboard/" style="border:1px solid var(--red);color:var(--red);padding:6px 14px;border-radius:6px">Dashboard</a>{% else %}<a href="/login/" style="border:1px solid var(--red);color:var(--red);padding:6px 14px;border-radius:6px">Admin Login</a>{% endif %}</div></nav>
+
+<header class="hero">
+  <div class="bgword">PORTFOLIO</div>
+  <div class="hero-in">
+    <div>
+      <p class="script">Hello, I'm</p>
+      <h1>{{ p.name }}</h1>
+      <h2>{{ p.title }}</h2>
+      <p>{{ p.tagline }}</p>
+      <a class="btn" href="#projects">View projects</a>
+      {% if p.resume %}<a class="btn ghost" href="{{ p.resume.url }}">Download resume</a>{% endif %}
+    </div>
+    <div class="hero-visual">
+      <div class="photo tilt">{% if p.photo %}<img src="{{ p.photo.url }}" alt="{{ p.name }}">{% else %}<span>{{ p.name|slice:":1" }}</span>{% endif %}</div>
+      <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b>{{ projects|length }}</b><span>Projects</span></div>
+    <div><b>{{ certs|length }}</b><span>Certifications</span></div>
+    <div><b>{{ skills|length }}</b><span>Skills</span></div>
+    <div><b>{{ achievements|length }}</b><span>Achievements</span></div>
+  </div>
+</header>
+
+{% if projects %}<section id="projects"><h3 class="sec">Selected Projects</h3><div class="grid">
+{% for pr in projects %}<div class="card tilt rv">
+  <div class="thumb">{% if pr.image %}<img src="{{ pr.image.url }}" alt="{{ pr.title }}">{% endif %}</div>
+  <span class="num">{{ forloop.counter|stringformat:"02d" }}</span><span class="cat">{{ pr.category }}</span>
+  <h4>{{ pr.title }}</h4><p>{{ pr.description }}</p>
+  {% for t in pr.tag_list %}<span class="tag">{{ t }}</span>{% endfor %}
+  <div class="links">{% if pr.github_url %}<a href="{{ pr.github_url }}" target="_blank" rel="noopener">GitHub &rarr;</a>{% endif %}{% if pr.live_url %}<a href="{{ pr.live_url }}" target="_blank" rel="noopener">Live &rarr;</a>{% endif %}</div>
+</div>{% endfor %}</div></section>{% endif %}
+
+<section id="skills" class="two rv">
+  <div><h3 class="sec">About</h3><p style="color:var(--mut)">{{ p.about }}</p>
+    {% if education %}<div class="sub">Education</div>{% for e in education %}<div class="item">{{ e.degree }}<small>{{ e.institution }} {{ e.period }}</small></div>{% endfor %}{% endif %}</div>
+  <div><h3 class="sec">Skills</h3>
+    {% regroup skills by category as groups %}
+    {% for g in groups %}<div class="sub">{{ g.grouper }}</div>{% for s in g.list %}<span class="tag">{{ s.name }}</span>{% endfor %}{% endfor %}</div>
+</section>
+
+{% if certs or achievements %}<section id="credentials" class="two rv">
+  <div><h3 class="sec">Certifications</h3>{% for c in certs %}<div class="item">{% if c.credential_url %}<a href="{{ c.credential_url }}" target="_blank" rel="noopener">{{ c.title }} &rarr;</a>{% else %}{{ c.title }}{% endif %}<small>{{ c.issuer }} {{ c.year }}</small></div>{% endfor %}</div>
+  <div><h3 class="sec">Achievements</h3>{% for a in achievements %}<div class="item">{{ a.title }}<small>{{ a.description }} {{ a.year }}</small></div>{% endfor %}</div>
+</section>{% endif %}
+
+<section class="rv"><h3 class="sec">How I Investigate</h3><ol class="steps">
+<li><b>01</b><div>Detect<span>Spot suspicious activity from alerts, logs and threat intel.</span></div></li>
+<li><b>02</b><div>Triage<span>Prioritise by severity and likely impact.</span></div></li>
+<li><b>03</b><div>Investigate<span>Build the timeline, collect evidence, identify IOCs.</span></div></li>
+<li><b>04</b><div>Map<span>Align findings to MITRE ATT&amp;CK techniques.</span></div></li>
+<li><b>05</b><div>Report<span>Document findings and recommend fixes.</span></div></li></ol></section>
+
+<section id="contact" class="contact rv"><h3 class="sec">Let's Work Together</h3>
+{% if p.email %}<a href="mailto:{{ p.email }}">Email: {{ p.email }}</a>{% endif %}
+{% if p.linkedin %}<a href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn &rarr;</a>{% endif %}
+{% if p.github %}<a href="{{ p.github }}" target="_blank" rel="noopener">GitHub &rarr;</a>{% endif %}
+{% if p.phone %}<a href="tel:{{ p.phone }}">{{ p.phone }}</a>{% endif %}
+{% if p.location %}<a href="#contact">{{ p.location }}</a>{% endif %}</section>
+<footer>&copy; {{ p.name }}</footer>
+<script src="{% static 'main.js' %}"></script></body></html>

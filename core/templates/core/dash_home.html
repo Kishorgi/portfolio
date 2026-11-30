@@ -1,0 +1,10 @@
+{% extends "core/dash_base.html" %}
+{% block content %}
+<h1>Manage your portfolio</h1>
+<div class="grid">
+  <a class="card tilt" href="{% url 'dash_profile' %}"><h4>Profile</h4><p>Name, photo, resume, contacts</p></a>
+  {% for key, name, count in cards %}
+  <a class="card tilt" href="{% url 'dash_list' key %}"><h4>{{ name }}</h4><p>{{ count }} item{{ count|pluralize }}</p></a>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner login</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<style>
+body{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 30%,#2a0a10 0,#07080a 62%);overflow:hidden}
+.scene{perspective:1100px;position:fixed;inset:0;pointer-events:none}
+.lcube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:lspin var(--t) linear infinite;opacity:.85}
+.lcube i{position:absolute;inset:0;border:1px solid var(--red);background:#e11d2e12}
+.lcube i:nth-child(1){transform:translateZ(calc(var(--s) / 2))}
+.lcube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s) / 2))}
+.lcube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s) / 2))}
+.lcube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s) / 2))}
+.lcube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s) / 2))}
+.lcube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s) / 2))}
+@keyframes lspin{to{transform:rotateX(360deg) rotateY(360deg)}}
+.c1{--s:90px;--t:18s;left:8%;top:12%}.c2{--s:54px;--t:11s;right:10%;top:18%}
+.c3{--s:70px;--t:15s;right:16%;bottom:10%}.c4{--s:40px;--t:9s;left:14%;bottom:14%}
+.lwrap{position:relative;z-index:2;animation:enter 1s ease-out}
+@keyframes enter{from{opacity:0;transform:perspective(800px) rotateX(55deg) translateY(60px)}to{opacity:1;transform:perspective(800px)}}
+.lcard{width:min(400px,92vw);background:#101216;border:1px solid #3a0f15;border-radius:16px;padding:34px 30px;
+  box-shadow:0 40px 90px #e11d2e30,inset 0 0 0 1px #e11d2e22;transform-style:preserve-3d;transition:transform .15s}
+.lcard .badge{font:.7rem ui-monospace,Consolas,monospace;letter-spacing:3px;color:var(--red);transform:translateZ(25px)}
+.lcard h1{font:2.2rem Impact,"Arial Black",sans-serif;text-transform:uppercase;margin:6px 0 4px;transform:translateZ(55px)}
+.lcard .sub{color:var(--mut);font-size:.9rem;margin-bottom:18px;transform:translateZ(20px)}
+.lcard form{transform:translateZ(30px)}
+.lcard p{margin:14px 0}
+.lcard label{display:block;color:var(--mut);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.lcard input[type=text],.lcard input[type=password]{width:100%;background:#0a0c0f;border:1px solid var(--line);color:var(--fg);padding:11px;border-radius:8px;font:inherit}
+.lcard input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px #e11d2e33}
+.lcard .errorlist{color:#ff6b6b;list-style:none;padding:0;font-size:.85rem}
+.lcard .go{width:100%;background:var(--red);color:#fff;border:0;padding:12px;border-radius:8px;font:600 1rem system-ui;cursor:pointer;margin-top:8px;transform:translateZ(20px);transition:.2s}
+.lcard .go:hover{background:#ff2f40}
+.lcard .back{display:block;text-align:center;margin-top:18px;color:var(--mut);font-size:.85rem;transform:translateZ(15px)}
+.lcard .back:hover{color:var(--red)}
+</style></head><body>
+<div class="scene"><div class="lcube c1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="lcube c2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="lcube c3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="lcube c4"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+<div class="lwrap"><div class="lcard tilt">
+  <div class="badge">SECURE AREA</div>
+  <h1>Owner login</h1>
+  <p class="sub">Only the site owner can sign in.</p>
+  <form method="post">{% csrf_token %}{{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="go">Log in</button>
+  </form>
+  <a class="back" href="/">&larr; Back to site</a>
+</div></div>
+<script src="{% static 'main.js' %}"></script>
+</body></html>

@@ -1,0 +1,17 @@
+.dash main{max-width:760px;margin:40px auto;padding:0 6%}
+.dash form.inline{display:inline;margin-left:14px}
+.dash button{background:none;border:0;color:var(--mut);font:inherit;font-size:.85rem;cursor:pointer}
+.dash button:hover{color:var(--red)}
+.dash h1{font:2rem Impact,"Arial Black",sans-serif;text-transform:uppercase;margin-bottom:20px}
+.dash p{margin:14px 0}
+.dash label{display:block;color:var(--mut);font-size:.85rem;margin-bottom:4px}
+.dash input[type=text],.dash input[type=password],.dash input[type=email],.dash input[type=url],.dash input[type=number],.dash select,.dash textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--fg);padding:10px;border-radius:6px;font:inherit}
+.dash input:focus,.dash textarea:focus,.dash select:focus{outline:none;border-color:var(--red)}
+.dash .helptext{color:var(--mut);font-size:.8rem;display:block}
+.dash .errorlist{color:#ff6b6b;list-style:none;padding:0}
+.dash .btn{background:var(--red);border:0;color:#fff;font-size:.95rem;padding:11px 24px;border-radius:6px;font-weight:600}
+.dash .btn:hover{background:#ff2f40;color:#fff}
+.dash a{color:var(--red)}.dash a.card{color:var(--fg)}
+.msg{background:#0f2a22;border:1px solid #1f5c46;color:#7dffc7;padding:10px 14px;border-radius:6px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row a{margin-left:14px}.dash button.danger{color:#ff6b6b}

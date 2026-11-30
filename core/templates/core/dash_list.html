@@ -1,0 +1,11 @@
+{% extends "core/dash_base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p><a class="btn" href="{% url 'dash_add' key %}">+ Add new</a> <a href="{% url 'dash_home' %}">Back</a></p>
+{% for item in items %}
+<div class="row"><span>{{ item }}</span>
+  <span><a href="{% url 'dash_edit' key item.pk %}">Edit</a>
+  <form method="post" action="{% url 'dash_delete' key item.pk %}" class="inline" onsubmit="return confirm('Delete this item?')">{% csrf_token %}<button class="danger">Delete</button></form></span>
+</div>
+{% empty %}<p>Nothing here yet.</p>{% endfor %}
+{% endblock %}

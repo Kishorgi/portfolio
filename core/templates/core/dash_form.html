@@ -1,0 +1,8 @@
+{% extends "core/dash_base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}
+<button class="btn">Save</button>
+{% if back %}<a href="{% url 'dash_list' back %}">Cancel</a>{% else %}<a href="{% url 'dash_home' %}">Cancel</a>{% endif %}
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Dashboard{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<link rel="stylesheet" href="{% static 'dash.css' %}"></head>
+<body class="dash">
+<nav><b>DASHBOARD</b><div><a href="/">View site</a>
+{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button>Logout</button></form>{% endif %}
+</div></nav>
+<main>
+{% for m in messages %}<p class="msg">{{ m }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<script src="{% static 'main.js' %}"></script>
+</body></html>
