@@ -4,7 +4,7 @@
 <title>{{ p.name }} | Cyber Security Portfolio</title>
 <meta name="description" content="{{ p.title }}">
 <link rel="stylesheet" href="{% static 'style.css' %}?v=3">
-<nav><b>{{ p.name|upper }}</b><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>{% if user.is_superuser %}<a href="/dashboard/" style="border:1px solid var(--red);color:var(--red);padding:6px 14px;border-radius:6px">Dashboard</a>{% else %}<a href="/login/" style="border:1px solid var(--red);color:var(--red);padding:6px 14px;border-radius:6px">Admin Login</a>{% endif %}</div></nav>
+<nav><b>{{ p.name|upper }}</b><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#credentials">Certifications</a><a href="#contact">Contact</a>{% if user.is_superuser %}<a href="/dashboard/" style="border:1px solid var(--red);color:var(--red);padding:6px 14px;border-radius:6px">Dashboard</a>{% else %}<a href="/login/" style="border:1px solid var(--red);color:var(--red);padding:6px 14px;border-radius:6px">Admin Login</a>{% endif %}</div></nav>
 
 <header class="hero">
   <div class="bgword">PORTFOLIO</div>
