@@ -42,3 +42,28 @@ h3.sec::after{content:"";flex:1;height:1px;background:var(--line)}
 footer{text-align:center;color:var(--mut);padding:30px;border-top:1px solid var(--line)}
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
 @media(max-width:800px){.hero-in,.two{grid-template-columns:1fr}.hero-visual{order:-1}nav div a{margin-left:12px;font-size:.7rem}.stats{gap:26px}.hero{min-height:auto}}
+
+/* ---- animated contact section ---- */
+.cx{position:relative}
+.cx::before{content:"";position:absolute;width:380px;height:380px;right:-60px;top:30px;background:radial-gradient(circle,#e11d2e33,transparent 65%);filter:blur(10px);animation:drift 9s ease-in-out infinite alternate;pointer-events:none;z-index:0}
+@keyframes drift{to{transform:translate(-80px,50px) scale(1.2)}}
+.cx>*{position:relative;z-index:1}
+.avail{display:inline-flex;align-items:center;gap:10px;color:var(--mut);margin:-10px 0 26px;font-size:.95rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 0 #3ddc9788;animation:blink 1.8s infinite}
+@keyframes blink{70%{box-shadow:0 0 0 12px #3ddc9700}100%{box-shadow:0 0 0 0 #3ddc9700}}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.ccard{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .3s}
+.ccard:hover{transform:scale(1.1);z-index:5;border-color:var(--c);box-shadow:0 20px 50px #000000b0,0 0 28px -8px var(--c)}
+.cicon{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:#ffffff0a;border:1px solid var(--c);margin-bottom:6px;transition:.3s}
+.cicon svg{width:21px;height:21px}
+.cicon::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--c);animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.ccard:hover .cicon{background:var(--c);color:#07080a;transform:rotate(-12deg) scale(1.15)}
+.ct{font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase}
+.cv{color:var(--mut);font-size:.8rem;overflow-wrap:anywhere}
+.ccard:hover .cv{color:var(--fg)}
+.js .ccard.rv{opacity:0;transform:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .3s}
+.js .ccard.rv.in{opacity:1;animation:cin .8s var(--d,0s) backwards}
+.js .ccard.rv.in:hover{transform:scale(1.1)}
+@keyframes cin{from{opacity:0;transform:perspective(700px) rotateX(40deg) translateY(50px)}}
+@media (prefers-reduced-motion:reduce){.cx::before,.dot,.cicon::after,.js .ccard.rv.in{animation:none}}

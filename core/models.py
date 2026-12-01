@@ -13,6 +13,10 @@ class Profile(models.Model):
     location = models.CharField(max_length=100, blank=True)
     linkedin = models.URLField(blank=True)
     github = models.URLField(blank=True)
+    instagram = models.URLField(blank=True)
+    twitter = models.URLField(blank=True)
+    facebook = models.URLField(blank=True)
+    reddit = models.URLField(blank=True)
 
     def __str__(self):
         return self.name
